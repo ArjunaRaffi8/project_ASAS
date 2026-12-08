@@ -1,0 +1,20 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const express_1 = require("express");
+const cart_controller_1 = __importDefault(require("../../controllers/cart/cart.controller"));
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+const validate_middleware_1 = require("../../middlewares/validate.middleware");
+const cart_validations_1 = require("../../validations/cart.validations");
+const catalog_validations_1 = require("../../validations/catalog.validations");
+const router = (0, express_1.Router)();
+router.use(auth_middleware_1.authenticate);
+router.get("/", cart_controller_1.default.get);
+router.post("/", (0, validate_middleware_1.validate)(cart_validations_1.addCartItemSchema), cart_controller_1.default.add);
+router.delete("/", cart_controller_1.default.clear);
+router.put("/:id", (0, validate_middleware_1.validate)(catalog_validations_1.idParamSchema, "params"), (0, validate_middleware_1.validate)(cart_validations_1.updateCartItemSchema), cart_controller_1.default.updateQuantity);
+router.patch("/:id/select", (0, validate_middleware_1.validate)(catalog_validations_1.idParamSchema, "params"), (0, validate_middleware_1.validate)(cart_validations_1.selectCartItemSchema), cart_controller_1.default.select);
+router.delete("/:id", (0, validate_middleware_1.validate)(catalog_validations_1.idParamSchema, "params"), cart_controller_1.default.remove);
+exports.default = router;

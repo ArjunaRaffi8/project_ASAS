@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RUNSTORE — perlengkapan lari premium untuk setiap langkah. Sepatu, jersey, aksesoris, dan gear running pilihan." />
+    <meta name="theme-color" content="#0b0b0c" />
+    <title>RUNSTORE — Running Gear for Every Stride</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/styles.css" />
+    <script type="module" src="/assets/js/app.js"></script>
+  </head>
+  <body>
+    <div class="announcement">
+      <div class="container announcement__inner">
+        <span>GRATIS ONGKIR UNTUK PESANAN DI ATAS Rp 500.000</span>
+        <span class="announcement__right">SIGN IN &amp; GET 10% OFF YOUR FIRST ORDER</span>
+      </div>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href="#/" aria-label="RUNSTORE home">
+          <span class="brand__mark" aria-hidden="true"></span>
+          RUN<span>STORE</span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <a href="#/" data-nav="home">Home</a>
+          <a href="#/shop" data-nav="shop">Shop</a>
+          <a href="#/shop?badge=new" data-nav="new">New Arrivals</a>
+          <a href="#/shop?sort=best" data-nav="best">Best Seller</a>
+          <a href="#/shop?badge=sale" data-nav="sale">Promo</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="icon-btn" id="search-toggle" aria-label="Buka pencarian" title="Cari produk">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          </button>
+          <a class="icon-btn cart-btn" href="#/cart" aria-label="Keranjang" title="Keranjang">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            <span class="cart-badge" id="cart-badge">0</span>
+          </a>
+          <button type="button" class="btn btn--outline btn--sm auth-button" id="auth-button">Masuk</button>
+          <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Buka menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <form class="global-search" id="global-search" role="search">
+        <div class="container global-search__inner">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <input type="search" id="global-search-input" placeholder="Cari sepatu, jersey, botol minum..." aria-label="Cari produk" autocomplete="off" />
+          <button type="submit" class="btn btn--primary btn--sm">Cari</button>
+        </div>
+      </form>
+
+      <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
+        <a href="#/">Home</a>
+        <a href="#/shop">Shop</a>
+        <a href="#/shop?badge=new">New Arrivals</a>
+        <a href="#/shop?sort=best">Best Seller</a>
+        <a href="#/shop?badge=sale">Promo</a>
+        <a href="#/orders">Pesanan Saya</a>
+        <a href="#/account">Akun Saya</a>
+        <a href="#/admin" data-admin-link hidden>Admin Dashboard</a>
+      </nav>
+    </header>
+
+    <main id="app" tabindex="-1"></main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#/"><span class="brand__mark" aria-hidden="true"></span>RUN<span>STORE</span></a>
+          <p>Running gear pilihan untuk lari harian, tempo, hingga balapan. Dibuat untuk langkah yang konsisten.</p>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+            <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">WA</a>
+            <a href="mailto:hello@runstore.id" aria-label="Email">EM</a>
+          </div>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <a href="#/shop">Semua Produk</a>
+          <a href="#/shop?category=sepatu-lari">Sepatu Lari</a>
+          <a href="#/shop?category=kaos-olahraga">Jersey</a>
+          <a href="#/shop?category=aksesoris">Aksesoris</a>
+        </div>
+        <div>
+          <h4>Bantuan</h4>
+          <a href="#/orders">Lacak Pesanan</a>
+          <a href="#/account">Profil Saya</a>
+          <a href="#/cart">Keranjang</a>
+          <a href="#/checkout">Checkout</a>
+        </div>
+        <div>
+          <h4>Kontak</h4>
+          <p>Jl. Raya Langkah No. 21<br />Jakarta Selatan, Indonesia</p>
+          <p>hello@runstore.id<br />+62 812-3456-7890</p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>&copy; <span id="year"></span> RUNSTORE. All rights reserved.</span>
+        <span>Built for runners, by runners.</span>
+      </div>
+    </footer>
+
+    <div class="toast-root" id="toast-root" aria-live="polite"></div>
+    <div class="modal-root" id="modal-root"></div>
+  </body>
+</html>

@@ -1,0 +1,6 @@
+/server/.env
+.env
+.env*
+
+agents.md
+server/node_modules
