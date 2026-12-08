@@ -1,5 +1,4 @@
 import "dotenv/config";
-import path from "path";
 import express from "express";
 import authRoutes from "./routes/auth/auth.route";
 import categoryRoutes from "./routes/categories/categories.route";
@@ -35,7 +34,13 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
 
-app.use(express.static(path.resolve(process.cwd(), "public")));
+app.get("/", (_req, res) => {
+  res.json({
+    success: true,
+    message: "RUNSTORE REST API",
+    data: { health: "/api/health", docs: "/api" },
+  });
+});
 
 app.get("/api", (_req, res) => {
   res.json({
