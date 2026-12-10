@@ -55,7 +55,8 @@ const createOrder = async (userId, input) => {
     const shippingCost = (0, shipping_1.shippingCostFor)(subtotal);
     const total = subtotal + shippingCost;
     const orderNumber = generateOrderNumber();
-    const expiresAt = new Date(Date.now() + PAYMENT_DURATION_MS);
+    const createdAt = new Date();
+    const expiresAt = new Date(createdAt.getTime() + PAYMENT_DURATION_MS);
     const created = await db_1.db.transaction(async (tx) => {
         const [orderInsert] = await tx
             .insert(schema_1.ordersTable)
@@ -77,6 +78,7 @@ const createOrder = async (userId, input) => {
             paymentStatus: "pending",
             paymentMethod: input.paymentMethod,
             expiresAt,
+            createdAt,
         })
             .$returningId();
         for (const item of selected) {
@@ -111,17 +113,30 @@ const createOrder = async (userId, input) => {
     if (gateway_1.paymentGateway.isConfigured()) {
         try {
             const charge = await gateway_1.paymentGateway.createCharge({ orderNumber, amount: total });
+            const gatewayExpiresAt = charge.expiresAt && charge.expiresAt.getTime() > createdAt.getTime()
+                ? charge.expiresAt
+                : expiresAt;
+            if (charge.expiresAt && charge.expiresAt.getTime() <= createdAt.getTime()) {
+                console.warn(`[payment] expiry_time dari Midtrans untuk order ${orderNumber} tidak valid (${charge.expiresAt.toISOString()}); memakai ${expiresAt.toISOString()}.`);
+            }
             await db_1.db
                 .update(schema_1.paymentsTable)
                 .set({
                 transactionId: charge.transactionId,
                 qrCode: charge.qrCode,
                 qrImageUrl: charge.qrImageUrl,
-                expiresAt: charge.expiresAt ?? expiresAt,
+                expiresAt: gatewayExpiresAt,
             })
                 .where((0, drizzle_orm_1.eq)(schema_1.paymentsTable.id, created.paymentId));
         }
-        catch { }
+        catch (error) {
+            const status = error instanceof gateway_1.PaymentGatewayError ? `HTTP ${error.httpStatus}: ` : "";
+            const message = error instanceof Error ? error.message : String(error);
+            console.error(`[payment] Gagal membuat charge Midtrans untuk order ${orderNumber}: ${status}${message}`);
+        }
+    }
+    else {
+        console.warn(`[payment] Midtrans belum dikonfigurasi (MIDTRANS_SERVER_KEY kosong); order ${orderNumber} tersimpan tanpa QRIS.`);
     }
     await (0, cart_service_1.clearCart)(userId);
     return (0, exports.getOrderView)(created.orderId, userId);

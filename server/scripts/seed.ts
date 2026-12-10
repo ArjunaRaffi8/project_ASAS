@@ -349,25 +349,26 @@ async function seed() {
     }
   }
 
-  const adminEmail = process.env.SEED_ADMIN_EMAIL || "admin@runstore.local";
+  const adminEmail =
+    process.env.SEED_ADMIN_EMAIL || process.env.ADMIN_EMAIL || "admin@runstore.local";
+  const adminPassword =
+    process.env.SEED_ADMIN_PASSWORD || process.env.ADMIN_PASSWORD || "Admin12345";
+  const adminUsername = process.env.ADMIN_USERNAME || "runstore-admin";
   const existingAdmin = await db.query.usersTable.findFirst({
     where: eq(usersTable.email, adminEmail),
   });
 
   if (!existingAdmin) {
-    const hashedPassword = await bcrypt.hash(process.env.SEED_ADMIN_PASSWORD || "Admin12345", 10);
+    const hashedPassword = await bcrypt.hash(adminPassword, 10);
     await db.insert(usersTable).values({
-      username: "runstore-admin",
+      username: adminUsername,
       email: adminEmail,
       password: hashedPassword,
       fullName: "Runstore Admin",
       role: "admin",
     });
 } else {
-  const hashedPassword = await bcrypt.hash(
-    process.env.SEED_ADMIN_PASSWORD || "Admin12345",
-    10
-  );
+  const hashedPassword = await bcrypt.hash(adminPassword, 10);
 
   await db
     .update(usersTable)

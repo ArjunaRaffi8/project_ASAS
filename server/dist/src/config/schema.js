@@ -24,13 +24,14 @@ exports.postsTable = (0, mysql_core_1.mysqlTable)("posts", {
     id: (0, mysql_core_1.int)("id").autoincrement().primaryKey(),
     userId: (0, mysql_core_1.int)("user_id").notNull().references(() => exports.usersTable.id, { onDelete: "cascade" }),
     title: (0, mysql_core_1.varchar)("title", { length: 255 }).notNull(),
+    slug: (0, mysql_core_1.varchar)("slug", { length: 255 }).notNull().unique(),
     content: (0, mysql_core_1.text)("content").notNull(),
     imageUrl: (0, mysql_core_1.text)("image_url"),
     imagePublicId: (0, mysql_core_1.varchar)("image_public_id", { length: 255 }),
     status: (0, mysql_core_1.mysqlEnum)("status", exports.POST_STATUS).notNull().default("published"),
     createdAt: (0, mysql_core_1.timestamp)("created_at").defaultNow(),
     updatedAt: (0, mysql_core_1.timestamp)("updated_at").defaultNow().onUpdateNow(),
-});
+}, (table) => [(0, mysql_core_1.index)("posts_status_created_idx").on(table.status, table.createdAt)]);
 exports.commentsTable = (0, mysql_core_1.mysqlTable)("comments", {
     id: (0, mysql_core_1.int)("id").autoincrement().primaryKey(),
     postId: (0, mysql_core_1.int)("post_id").notNull().references(() => exports.postsTable.id, { onDelete: "cascade" }),

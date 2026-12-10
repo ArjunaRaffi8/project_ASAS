@@ -1,4 +1,4 @@
-﻿import { Router } from "express";
+﻿﻿import { Router } from "express";
 import postsController from "../../controllers/posts/posts.controller";
 import { authenticate, requireAdmin } from "../../middlewares/auth.middleware";
 import { validate } from "../../middlewares/validate.middleware";

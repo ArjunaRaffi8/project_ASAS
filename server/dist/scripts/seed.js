@@ -330,8 +330,65 @@ async function seed() {
             role: "admin",
         });
     }
-    else if (existingAdmin.role !== "admin") {
-        await db_1.db.update(schema_1.usersTable).set({ role: "admin" }).where((0, drizzle_orm_1.eq)(schema_1.usersTable.id, existingAdmin.id));
+    else {
+        const hashedPassword = await bcryptjs_1.default.hash(process.env.SEED_ADMIN_PASSWORD || "Admin12345", 10);
+        await db_1.db
+            .update(schema_1.usersTable)
+            .set({
+            role: "admin",
+            password: hashedPassword,
+        })
+            .where((0, drizzle_orm_1.eq)(schema_1.usersTable.id, existingAdmin.id));
+    }
+    const adminUser = (await db_1.db.query.usersTable.findFirst({ where: (0, drizzle_orm_1.eq)(schema_1.usersTable.email, adminEmail) })) ??
+        (await db_1.db.query.usersTable.findFirst({ where: (0, drizzle_orm_1.eq)(schema_1.usersTable.role, "admin") }));
+    if (adminUser) {
+        const seedPosts = [
+            {
+                userId: adminUser.id,
+                title: "Tips Memilih Sepatu Lari yang Tepat",
+                slug: "tips-memilih-sepatu-lari-yang-tepat",
+                content: "Pilih sepatu lari berdasarkan jenis latihan, bentuk kaki, dan jarak tempuh. Pastikan ada bantalan yang cukup dan ukuran tidak terlalu sempit agar nyaman saat berlari.",
+                imageUrl: image("photo-1542291026-7eec264c27ff"),
+                status: "published",
+            },
+            {
+                userId: adminUser.id,
+                title: "Panduan Pemanasan Sebelum Lari Pagi",
+                slug: "panduan-pemanasan-sebelum-lari-pagi",
+                content: "Luangkan 5-10 menit untuk pemanasan dinamis seperti leg swing, high knees, dan ankle rotation. Pemanasan membantu mengurangi risiko cedera dan membuat tubuh siap bergerak.",
+                imageUrl: image("photo-1571019613454-1cb2f99b2d8b"),
+                status: "published",
+            },
+            {
+                userId: adminUser.id,
+                title: "Cara Merawat Jersey Agar Tetap Awet",
+                slug: "cara-merawat-jersey-agar-tetap-awet",
+                content: "Cuci jersey dengan air dingin, hindari pemutih, dan jangan disetrika langsung pada sablon. Jemur di tempat teduh agar bahan tetap elastis dan warna tidak cepat pudar.",
+                imageUrl: image("photo-1521572163474-6864f9cf17ab"),
+                status: "published",
+            },
+        ];
+        for (const post of seedPosts) {
+            const existing = await db_1.db.query.postsTable.findFirst({
+                where: (0, drizzle_orm_1.eq)(schema_1.postsTable.slug, post.slug),
+            });
+            if (existing) {
+                await db_1.db
+                    .update(schema_1.postsTable)
+                    .set({
+                    userId: post.userId,
+                    title: post.title,
+                    content: post.content,
+                    imageUrl: post.imageUrl,
+                    status: post.status,
+                })
+                    .where((0, drizzle_orm_1.eq)(schema_1.postsTable.id, existing.id));
+            }
+            else {
+                await db_1.db.insert(schema_1.postsTable).values(post);
+            }
+        }
     }
     console.log(`Seeded ${categories.length} categories and ${products.length} products.`);
 }

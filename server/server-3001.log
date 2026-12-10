@@ -1,0 +1,29 @@
+
+> server@1.0.0 start
+> tsx src/index.ts
+
+◇ injected env (0) from .env
+◇ injected env (0) from .env
+RUNSTORE server running on http://localhost:3001
+DrizzleQueryError: Failed query: select `id`, `username`, `email`, `password`, `full_name`, `phone`, `address`, `role`, `created_at`, `updated_at` from `users` `usersTable` where `usersTable`.`email` = ? limit ?
+params: testuser123@example.com,1
+    at MySql2PreparedQuery.queryWithCache (C:\Project ASAS\server\node_modules\src\mysql-core\session.ts:79:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    at async MySql2PreparedQuery.execute (C:\Project ASAS\server\node_modules\src\mysql2\session.ts:132:18)
+    at async register (C:\Project ASAS\server\src\controllers\auth\auth.controller.ts:39:27) {
+  query: 'select `id`, `username`, `email`, `password`, `full_name`, `phone`, `address`, `role`, `created_at`, `updated_at` from `users` `usersTable` where `usersTable`.`email` = ? limit ?',
+  params: [ 'testuser123@example.com', 1 ],
+  cause: Error: Unknown column 'full_name' in 'field list'
+      at <anonymous> (C:\Project ASAS\server\node_modules\src\mysql2\session.ts:133:24)
+      at MySql2PreparedQuery.queryWithCache (C:\Project ASAS\server\node_modules\src\mysql-core\session.ts:77:18)
+      at MySql2PreparedQuery.execute (C:\Project ASAS\server\node_modules\src\mysql2\session.ts:132:29)
+      at QueryPromise.execute (C:\Project ASAS\server\node_modules\src\mysql-core\query-builders\query.ts:155:25)
+      at QueryPromise.then (C:\Project ASAS\server\node_modules\src\query-promise.ts:31:15)
+      at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+    code: 'ER_BAD_FIELD_ERROR',
+    errno: 1054,
+    sqlState: '42S22',
+    sqlMessage: "Unknown column 'full_name' in 'field list'",
+    sql: "select `id`, `username`, `email`, `password`, `full_name`, `phone`, `address`, `role`, `created_at`, `updated_at` from `users` `usersTable` where `usersTable`.`email` = 'testuser123@example.com' limit 1"
+  }
+}
